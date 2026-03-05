@@ -232,7 +232,7 @@ export function sendTo(name: string, channel: string, ...args: any[]) {
 
 export function loadPage(win: BrowserWindow, q: types.PlainObj<string> = {}) {
   if (isDev()) {
-    let url = 'http://localhost:8080/'
+    let url = 'http://localhost:9000/'
     if (!isEmpty(q)) {
       url += `?${query.stringify(q)}`
     }

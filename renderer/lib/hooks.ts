@@ -31,7 +31,16 @@ export function useResizeSensor(
   }, [])
 }
 
-export function useCheckUpdate(url: string) {
+export interface UpdateInfo {
+  currentVersion: string
+  newVersion: string
+  releaseNotes: string
+  downloadUrl: string
+}
+
+export function useCheckUpdate(
+  onUpdateAvailable: (info: UpdateInfo) => void
+) {
   useEffect(() => {
     const offUpdateError = main.on('updateError', () => {
       Modal.alert(t('updateErr'))
@@ -39,12 +48,12 @@ export function useCheckUpdate(url: string) {
     const offUpdateNotAvailable = main.on('updateNotAvailable', () => {
       Modal.alert(t('updateNotAvailable'))
     })
-    const offUpdateAvailable = main.on('updateAvailable', async () => {
-      const result = await Modal.confirm(t('updateAvailable'))
-      if (result) {
-        main.openExternal(url)
+    const offUpdateAvailable = main.on(
+      'updateAvailable',
+      (info: UpdateInfo) => {
+        onUpdateAvailable(info)
       }
-    })
+    )
     return () => {
       offUpdateError()
       offUpdateNotAvailable()
