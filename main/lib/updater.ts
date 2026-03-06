@@ -1,6 +1,7 @@
 import axios from 'axios'
 import * as window from './window'
 import pkg from '../../../../package.json'
+import { handleEvent } from './util'
 
 const GITHUB_API =
   'https://api.github.com/repos/danweiyuancircle/aya_plus/releases/latest'
@@ -58,6 +59,7 @@ export async function checkUpdate(manual = false) {
         newVersion: remoteVersion,
         releaseNotes: data.body || '',
         downloadUrl: latestRelease.url,
+        manual,
       })
     } else if (manual) {
       window.sendTo('main', 'updateNotAvailable')
@@ -72,4 +74,14 @@ export async function checkUpdate(manual = false) {
 export function init() {
   setTimeout(() => checkUpdate(), 5000)
   setInterval(() => checkUpdate(), CHECK_INTERVAL)
+
+  handleEvent('getUpdateInfo', () => {
+    if (!latestRelease) return null
+    return {
+      currentVersion: pkg.version,
+      newVersion: latestRelease.version,
+      releaseNotes: latestRelease.body,
+      downloadUrl: latestRelease.url,
+    }
+  })
 }

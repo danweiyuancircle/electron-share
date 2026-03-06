@@ -65,4 +65,5 @@ export default {
   closeWin: invoke('closeWin'),
   toggleWinMaximize: invoke('toggleWinMaximize'),
   hideWin: invoke('hideWin'),
+  getUpdateInfo: invoke('getUpdateInfo'),
 }

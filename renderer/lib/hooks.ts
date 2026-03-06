@@ -36,12 +36,17 @@ export interface UpdateInfo {
   newVersion: string
   releaseNotes: string
   downloadUrl: string
+  manual?: boolean
 }
 
 export function useCheckUpdate(
   onUpdateAvailable: (info: UpdateInfo) => void
 ) {
   useEffect(() => {
+    main.getUpdateInfo().then((info: UpdateInfo | null) => {
+      if (info) onUpdateAvailable(info)
+    })
+
     const offUpdateError = main.on('updateError', () => {
       Modal.alert(t('updateErr'))
     })
