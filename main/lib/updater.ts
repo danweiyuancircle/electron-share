@@ -4,7 +4,7 @@ import pkg from '../../../../package.json'
 import { handleEvent } from './util'
 
 const GITHUB_API =
-  'https://api.github.com/repos/danweiyuancircle/aya_plus/releases/latest'
+  'https://api.github.com/repos/danweiyuancircle/adb-plus/releases/latest'
 const CHECK_INTERVAL = 24 * 60 * 60 * 1000
 
 interface ReleaseInfo {
@@ -16,7 +16,7 @@ interface ReleaseInfo {
 let latestRelease: ReleaseInfo | null = null
 
 function getDownloadUrl(version: string): string {
-  const base = `https://github.com/danweiyuancircle/aya_plus/releases/download/v${version}`
+  const base = `https://github.com/danweiyuancircle/adb-plus/releases/download/v${version}`
   const name = pkg.productName
 
   if (process.platform === 'darwin') {
